@@ -323,7 +323,9 @@ to `Require-PQ-Auth`. This section covers where they differ.
 
 This mechanism targets trust-anchor migration, but a trust-anchor-only
 check would not suffice. Quantum-resistant CAs may still issue classical
-end-entity credentials as a transitional opt-out. Sent with
+end-entity credentials as a transitional opt-out. Such a credential may
+be issued on its own, or embedded in a classical outer certificate
+{{?I-D.davidben-lamps-turducken-certs}}. Sent with
 `Require-PQ-Auth`, such a credential would leave the connection exposed to
 a CRQC attacking the classical leaf key. The second check in {{pq-checks}}
 rejects that misconfiguration.
@@ -438,6 +440,9 @@ RFC Editor: please remove before publication.
 - {{pq-checks}}: quantum-resistant trust anchor plus CertificateVerify
   `SignatureScheme` or equivalently end-entity public key; note
   enterprise per-domain CA preload ({{ops}}, {{enforcement}}).
+- {{security-path}}: cite
+  {{?I-D.davidben-lamps-turducken-certs}} for embedding of a
+  transitional opt-out credential.
 
 ## draft-sheffer-tls-pq-hsts-00
 
